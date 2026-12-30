@@ -1,17 +1,17 @@
-[![Yoomi — Your personal agent for AI engineering.](https://raw.githubusercontent.com/yoomi-labs/yoomi/main/docs/brand/readme.png)](https://yoomi-labs.github.io/yoomi/)
+[![Yoomi — Your own AI research team.](https://raw.githubusercontent.com/yoomi-labs/yoomi/main/docs/brand/readme.png)](https://yoomi-labs.github.io/yoomi/)
 
-Turn research into code, train models, speed up inference, and build agents with Yoomi. It works with Codex and Claude Code, learning from your experiments to decide what to try next.
+Yoomi is an open-source agent that fine-tunes models, benchmarks inference and checks each answer for regressions. Give it one GPU and a night to train. In the morning, see what improved, what broke and which settings to keep.
 
 [Download for macOS, Windows or Linux](https://yoomi-labs.github.io/yoomi/#download) · [Source code](https://github.com/yoomi-labs/yoomi) · [Docs](https://github.com/yoomi-labs/yoomi/blob/main/docs/desktop.md) · [Contribute](https://github.com/yoomi-labs/yoomi/blob/main/CONTRIBUTING.md)
 
-## What does Yoomi learn about your project?
+## “I have one GPU and eight hours. Can we do better?”
 
-Give Yoomi a goal, such as “cut latency without breaking any answers.” It can [turn a paper into a test](https://yoomi-labs.github.io/yoomi/#research), [draft a GPU kernel change](https://github.com/yoomi-labs/yoomi/blob/main/docs/kernel-profiling.md#compare-a-kernel-change), and compare results on the same tasks. Your evals, failure cases, and [experiment history](https://github.com/yoomi-labs/yoomi/blob/main/docs/experiment-memory.md) stay with the project when you switch coding agents.
+Start with a completed run. [Approve a training plan](https://github.com/yoomi-labs/yoomi/blob/main/docs/post-training.md#auto-training) with a budget of three trials in eight hours. Yoomi changes one setting at a time and compares the same practice questions. The local planner, Codex or Claude Code can choose the next trial using [past results](https://github.com/yoomi-labs/yoomi/blob/main/docs/experiment-memory.md). You decide which changes to keep.
 
-## Two experiments on an Apple M4 Pro
+## Two real decisions on an Apple M4 Pro
 
-- [Fine-tune a ticket router](https://yoomi-labs.github.io/yoomi/#banking77). Codex suggested more training. SmolLM2 improved from 62/80 to 64/80. Yoomi found 9 fixes and 7 new mistakes, all transfer cancellations sent to the refund queue.
-- [Speed up a docs assistant](https://yoomi-labs.github.io/yoomi/#docs-assistant). A warm cache cut Qwen2.5’s median time to first token from 109.3 to 12.5 ms after a 104.4 ms cache build. Both runs got the same 9 of 12 questions right.
+- [**Can we make a CLI assistant faster?**](https://yoomi-labs.github.io/yoomi/#docs-assistant) A warm cache cut Qwen2.5’s median time to first token from **109.3 ms to 12.5 ms**, after a 104.4 ms cache build. Both runs failed the release check on the same 3 commands.
+- [**Should we keep the higher score?**](https://yoomi-labs.github.io/yoomi/#banking77) SmolLM2 improved from **62/80 to 64/80**. Yoomi found 7 new mistakes, all transfer cancellations sent to the refund queue. We kept the original model.
 
 ## Explore the app
 
@@ -25,6 +25,6 @@ Fine-tune models and test serving configurations on your own hardware. Try these
 
 ## Yoomi Labs
 
-[Audit a fine-tuning dataset](https://yoomi-labs.github.io/yoomi/labs/template-overlap/) where all 40 test messages reuse a training template, or [reproduce a prefix-cache experiment](https://github.com/yoomi-labs/yoomi/tree/main/examples/inference/prefix-cache) on Apple silicon.
+[Turn a paper into an experiment](https://yoomi-labs.github.io/yoomi/#research) or [test a GPU kernel change](https://github.com/yoomi-labs/yoomi/blob/main/docs/kernel-profiling.md#compare-a-kernel-change). [Audit a fine-tuning dataset](https://yoomi-labs.github.io/yoomi/labs/template-overlap/) where all 40 test messages reuse a training template, or [reproduce a prefix-cache experiment](https://github.com/yoomi-labs/yoomi/tree/main/examples/inference/prefix-cache) on Apple silicon.
 
 [Propose a reproducible experiment](https://github.com/yoomi-labs/yoomi/issues/new?template=experiment.yml) · [Report a hardware test](https://github.com/yoomi-labs/yoomi/issues/new?template=compatibility.yml) · [Roadmap](https://github.com/yoomi-labs/yoomi/blob/main/ROADMAP.md)
