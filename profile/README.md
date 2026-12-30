@@ -1,12 +1,12 @@
 [![Yoomi — Train better. Run faster.](https://raw.githubusercontent.com/yoomi-labs/yoomi/main/docs/brand/readme.png)](https://yoomi-labs.github.io/yoomi/)
 
-An open-source desktop workbench for LLM post-training and inference optimization.
+An open-source agent for LLM post-training and inference optimization.
 
 [Download for macOS, Windows or Linux](https://yoomi-labs.github.io/yoomi/#download) · [Source code](https://github.com/yoomi-labs/yoomi) · [Docs](https://github.com/yoomi-labs/yoomi/blob/main/docs/desktop.md) · [Contribute](https://github.com/yoomi-labs/yoomi/blob/main/CONTRIBUTING.md)
 
-## Explore the workbench
+## See Yoomi in action
 
-Fine-tune models and test serving configurations on your own hardware. Try these examples in your browser without a GPU or an agent account.
+Fine-tune models and test serving configurations on your own hardware. Try these examples in your browser without a GPU or an account.
 
 - [**Post-training**](https://yoomi-labs.github.io/yoomi/#post-training) · Would you stop at step 60 if validation loss started rising?
 - [**Inference**](https://yoomi-labs.github.io/yoomi/#inference) · Which setting gets all eight simulated refunds right within 250 ms?
