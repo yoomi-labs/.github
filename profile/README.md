@@ -1,14 +1,28 @@
 [![Yoomi — Your own AI research team.](https://raw.githubusercontent.com/yoomi-labs/yoomi/main/docs/brand/readme.png)](https://yoomi-labs.github.io/yoomi/)
 
-Yoomi is an open-source agent that fine-tunes models, benchmarks inference and checks AI agents for regressions. Set a goal and a budget. Yoomi runs the trials and shows you which answers got better and which got worse.
+Yoomi is an open-source agent for improving AI agents, fine-tuning models and optimizing inference. Set a goal and a budget. Compare each trial with your baseline and see what got faster, what improved and what broke.
 
-[Download for macOS, Windows or Linux](https://yoomi-labs.github.io/yoomi/#download) · [Source code](https://github.com/yoomi-labs/yoomi) · [Docs](https://github.com/yoomi-labs/yoomi/blob/main/docs/desktop.md) · [Contribute](https://github.com/yoomi-labs/yoomi/blob/main/CONTRIBUTING.md)
+[Download for macOS, Windows or Linux](https://yoomi-labs.github.io/yoomi/#download) · **[Python quickstart](https://github.com/yoomi-labs/yoomi/tree/main/examples/improvement#start-with-a-predictor)** · [Source code](https://github.com/yoomi-labs/yoomi) · [Docs](https://github.com/yoomi-labs/yoomi/blob/main/docs/desktop.md) · [Contribute](https://github.com/yoomi-labs/yoomi/blob/main/CONTRIBUTING.md)
 
-## Would you ship a CLI assistant that scored 96/96?
+## What would you like to optimize?
 
-Codex proposed new search terms. Yoomi tested 13 combinations, fixed all 12 known mistakes and cut model calls from seven to five. Then we tried 48 new questions.
+Choose a metric, set limits and decide how many changes to try. Yoomi compares candidates on the same cases and checks the winner once on fresh cases you provide. You decide what to keep.
 
-**26/48 → 31/48** looked promising. Seven answers improved, but two broke. The assistant now sent both chart exports and tool installations to the log reader. We kept the original search.
+- [**Agents**](https://github.com/yoomi-labs/yoomi/tree/main/examples/improvement/workflow) · In a simulation with four retry policies, checking receipts raised held-out completions from **2/9 to 7/9**. The agent stayed within six calls per order and never duplicated a write.
+- [**Post-training**](https://github.com/yoomi-labs/yoomi/tree/main/examples/improvement/finetune) · Training SmolLM2 longer raised its development score from **39/80 to 64/80**. It also misrouted three tickets the baseline got right and used 32 extra tokens. We kept the baseline.
+- [**Inference**](https://github.com/yoomi-labs/yoomi/tree/main/examples/transfer/serving) · With one trial per search, prior results helped choose a larger cache for SmolLM2 on an Apple M4 Pro. Median warm time to first token fell from **24.87 ms to 10.40 ms**. All 24 held-out outputs matched. Setup cost 14.13 ms more.
+
+**[Try your own predictor in Python](https://github.com/yoomi-labs/yoomi/tree/main/examples/improvement#start-with-a-predictor)** with `yoomi.experiment.run`. In the [CPU example](https://github.com/yoomi-labs/yoomi/blob/main/examples/improvement/custom.py), a limit of six comparisons per request selects a small index at **4/6** correct. Allow nine and a larger index wins at **6/6** on the same development requests.
+
+**[Desktop Auto improve](https://github.com/yoomi-labs/yoomi/blob/main/docs/desktop-classifier.md)** uses built-in strategies to test corrections or train classifiers on recorded short-label answers.
+
+<a name="would-you-ship-a-cli-assistant-that-scored-9696"></a>
+
+## Worked example · Would you ship a CLI Assistant that scored 96/96?
+
+Our assistant picks a command for each request. Yoomi tested 13 combinations of search terms proposed by Codex. On the 96 questions used for tuning, the best version fixed all 12 mistakes and cut model calls from seven to five.
+
+On 48 questions held back, the score rose from **26/48 to 31/48**. Seven answers improved, but two broke. The assistant sent both chart exports and tool installations to the log reader. **We kept the original search.**
 
 [Inspect all 144 answers](https://yoomi-labs.github.io/yoomi/cli-assistant/) · [Rescore the experiment](https://github.com/yoomi-labs/yoomi/blob/main/docs/cli-assistant-study.md) · [Test your own agent](https://github.com/yoomi-labs/yoomi/blob/main/docs/regression.md)
 
