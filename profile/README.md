@@ -4,6 +4,12 @@ Yoomi is an open-source agent for improving AI agents, fine-tuning models and op
 
 [Download for macOS, Windows or Linux](https://yoomi-labs.github.io/yoomi/#download) · **[Python quickstart](https://github.com/yoomi-labs/yoomi/tree/main/examples/improvement#start-with-a-predictor)** · [Source code](https://github.com/yoomi-labs/yoomi) · [Docs](https://github.com/yoomi-labs/yoomi/blob/main/docs/desktop.md) · [Contribute](https://github.com/yoomi-labs/yoomi/blob/main/CONTRIBUTING.md)
 
+## Would you take 49% more throughput?
+
+Codex suggested batching four articles at a time in vLLM on one NVIDIA T4. Throughput rose from **21.85 to 32.46 articles/s**. Yoomi checked all 256 predictions. Every answer stayed the same, including 41 mistakes. Batch p95 reached **131.3 ms**, over our 100 ms limit. We kept the baseline.
+
+[Inspect all four rounds](https://yoomi-labs.github.io/yoomi/#vllm) · [Replay the checks on CPU](https://github.com/yoomi-labs/yoomi/tree/main/examples/inference/vllm-batching)
+
 ## What would you like to optimize?
 
 Choose a metric, set limits and decide how many changes to try. Yoomi compares candidates on the same cases and checks the winner once on fresh cases you provide. You decide what to keep.
